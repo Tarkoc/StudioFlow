@@ -1,6 +1,7 @@
-﻿using System.Windows;
+﻿using StudioFlow.Data;
+using StudioFlow.Models;
+using System.Windows;
 using System.Windows.Controls;
-using StudioFlow.Data;
 
 namespace StudioFlow.Views;
 
@@ -33,28 +34,73 @@ public partial class BankView : UserControl
 
     private void AddBankButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
-            "Banka hesabı ekleme ekranını bir sonraki adımda oluşturacağız.",
-            "StudioFlow",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        var bankWindow = new BankAccountWindow
+        {
+            Owner = Window.GetWindow(this)
+        };
+
+        bool? result = bankWindow.ShowDialog();
+
+        if (result == true)
+        {
+            LoadBankAccounts();
+        }
     }
 
     private void BankMovementButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
-            "Banka hareketlerini bir sonraki adımda bağlayacağız.",
-            "StudioFlow",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        if (sender is not Button button ||
+            button.DataContext is not BankAccount account)
+        {
+            return;
+        }
+
+        var movementWindow = new BankMovementWindow(account.Id)
+        {
+            Owner = Window.GetWindow(this)
+        };
+
+        bool? result = movementWindow.ShowDialog();
+
+        if (result == true)
+        {
+            LoadBankAccounts();
+        }
+    }
+    private void BankHistoryButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button ||
+            button.DataContext is not BankAccount account)
+        {
+            return;
+        }
+
+        var historyWindow = new BankHistoryWindow(account.Id)
+        {
+            Owner = Window.GetWindow(this)
+        };
+
+        historyWindow.ShowDialog();
     }
 
     private void EditBankButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
-            "Banka düzenleme ekranını bir sonraki adımda oluşturacağız.",
-            "StudioFlow",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        if (sender is not Button button ||
+            button.DataContext is not BankAccount account)
+        {
+            return;
+        }
+
+        var bankWindow = new BankAccountWindow(account.Id)
+        {
+            Owner = Window.GetWindow(this)
+        };
+
+        bool? result = bankWindow.ShowDialog();
+
+        if (result == true)
+        {
+            LoadBankAccounts();
+        }
     }
 }

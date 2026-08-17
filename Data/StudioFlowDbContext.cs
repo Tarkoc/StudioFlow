@@ -11,6 +11,7 @@ public class StudioFlowDbContext : DbContext
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
     public DbSet<CashTransaction> CashTransactions => Set<CashTransaction>();
     public DbSet<BankAccount> BankAccounts => Set<BankAccount>();
+    public DbSet<BankMovement> BankMovements => Set<BankMovement>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

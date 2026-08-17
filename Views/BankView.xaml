@@ -87,23 +87,28 @@
 
                 <DataGrid.Columns>
 
+                    <!-- BANKA -->
                     <DataGridTextColumn Header="Banka"
                                         Binding="{Binding BankName}"
                                         Width="1.5*"/>
 
+                    <!-- HESAP -->
                     <DataGridTextColumn Header="Hesap"
                                         Binding="{Binding AccountName}"
                                         Width="1.5*"/>
 
+                    <!-- IBAN -->
                     <DataGridTextColumn Header="IBAN"
                                         Binding="{Binding IBAN}"
                                         Width="2.5*"/>
 
+                    <!-- BAKİYE -->
                     <DataGridTextColumn Header="Bakiye"
                                         Binding="{Binding Balance, StringFormat=₺ {0:N2}}"
                                         Width="1.5*"/>
 
-                    <DataGridTemplateColumn Header="İşlem"
+                    <!-- İŞLEMLER -->
+                    <DataGridTemplateColumn Header="İşlemler"
                                             Width="100">
 
                         <DataGridTemplateColumn.CellTemplate>
@@ -120,6 +125,7 @@
 
                     </DataGridTemplateColumn>
 
+                    <!-- DÜZENLE -->
                     <DataGridTemplateColumn Header="Düzenle"
                                             Width="90">
 
@@ -130,6 +136,24 @@
                                 <Button Content="Düzenle"
                                         Padding="8,4"
                                         Click="EditBankButton_Click"/>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <!-- GEÇMİŞ -->
+                    <DataGridTemplateColumn Header="Geçmiş"
+                                            Width="90">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Button Content="Geçmiş"
+                                        Padding="8,4"
+                                        Click="BankHistoryButton_Click"/>
 
                             </DataTemplate>
 

@@ -54,6 +54,37 @@ namespace StudioFlow.Migrations
                     b.ToTable("BankAccounts");
                 });
 
+            modelBuilder.Entity("StudioFlow.Models.BankMovement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("BankAccountId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MovementType")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankAccountId");
+
+                    b.ToTable("BankMovements");
+                });
+
             modelBuilder.Entity("StudioFlow.Models.CashTransaction", b =>
                 {
                     b.Property<int>("Id")
@@ -185,6 +216,17 @@ namespace StudioFlow.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("StockMovements");
+                });
+
+            modelBuilder.Entity("StudioFlow.Models.BankMovement", b =>
+                {
+                    b.HasOne("StudioFlow.Models.BankAccount", "BankAccount")
+                        .WithMany()
+                        .HasForeignKey("BankAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BankAccount");
                 });
 
             modelBuilder.Entity("StudioFlow.Models.Product", b =>
