@@ -1,0 +1,142 @@
+﻿<UserControl x:Class="StudioFlow.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="Dashboard"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#111827"/>
+
+            <TextBlock Text="Stüdyonuzun genel durumuna hoş geldiniz."
+                       FontSize="14"
+                       Foreground="#6B7280"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- ÖZET KARTLARI -->
+        <UniformGrid Grid.Row="1"
+                     Columns="3"
+                     Margin="0,30,0,20">
+
+            <Border Background="White"
+                    CornerRadius="12"
+                    Margin="5"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Kasa"
+                               Foreground="#6B7280"
+                               FontSize="14"/>
+
+                    <TextBlock Text="₺ 0,00"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="12"
+                    Margin="5"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Banka Borcu"
+                               Foreground="#6B7280"
+                               FontSize="14"/>
+
+                    <TextBlock Text="₺ 0,00"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="12"
+                    Margin="5"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Kritik Stok"
+                               Foreground="#6B7280"
+                               FontSize="14"/>
+
+                    <TextBlock Text="0 Ürün"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+            </Border>
+
+        </UniformGrid>
+
+        <!-- ALT KARTLAR -->
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="12"
+                    Margin="5"
+                    Padding="20">
+
+                <StackPanel>
+
+                    <TextBlock Text="Bugünkü Randevular"
+                               FontSize="18"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Bugün için kayıtlı randevu bulunmuyor."
+                               Foreground="#6B7280"
+                               Margin="0,15,0,0"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="12"
+                    Margin="5"
+                    Padding="20">
+
+                <StackPanel>
+
+                    <TextBlock Text="Yapılacaklar"
+                               FontSize="18"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Bekleyen görev bulunmuyor."
+                               Foreground="#6B7280"
+                               Margin="0,15,0,0"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

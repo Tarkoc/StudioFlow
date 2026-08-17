@@ -1,0 +1,250 @@
+﻿<UserControl x:Class="StudioFlow.Views.StockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <Grid Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="Stok"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#111827"/>
+
+                <TextBlock Text="Ürünlerinizi ve stok durumunuzu yönetin."
+                           FontSize="14"
+                           Foreground="#6B7280"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="+ Ürün Ekle"
+                    Width="130"
+                    Height="42"
+                    Margin="20,0,0,0"
+                    Background="#1F2937"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Click="AddProductButton_Click"/>
+
+        </Grid>
+
+        <!-- ARAMA VE FİLTRE -->
+        <Grid Grid.Row="1"
+              Margin="0,25,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchTextBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     Padding="12,0"
+                     TextChanged="SearchTextBox_TextChanged"/>
+
+            <ComboBox Grid.Column="1"
+                      x:Name="CategoryComboBox"
+                      Height="40"
+                      Margin="10,0,0,0"
+                      SelectionChanged="CategoryComboBox_SelectionChanged"/>
+
+        </Grid>
+
+        <!-- ÜRÜNLER -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <DataGrid x:Name="ProductsDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      BorderThickness="0"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      SelectionMode="Single">
+
+                <DataGrid.Columns>
+
+                    <!-- ÜRÜN -->
+                    <DataGridTextColumn Header="Ürün"
+                                        Binding="{Binding ProductName}"
+                                        Width="2*"/>
+
+                    <!-- KATEGORİ -->
+                    <DataGridTextColumn Header="Kategori"
+                                        Binding="{Binding Category.Name}"
+                                        Width="*"/>
+
+                    <!-- BİRİM -->
+                    <DataGridTextColumn Header="Birim"
+                                        Binding="{Binding Unit}"
+                                        Width="*"/>
+
+                    <!-- MEVCUT STOK -->
+                    <DataGridTextColumn Header="Mevcut Stok"
+                                        Binding="{Binding CurrentStock}"
+                                        Width="*"/>
+
+                    <!-- MİNİMUM STOK -->
+                    <DataGridTextColumn Header="Minimum"
+                                        Binding="{Binding MinimumStock}"
+                                        Width="*"/>
+
+                    <!-- ALIŞ FİYATI -->
+                    <DataGridTextColumn Header="Alış Fiyatı"
+                                        Binding="{Binding PurchasePrice, StringFormat=₺ {0:N2}}"
+                                        Width="*"/>
+
+                    <!-- SATIŞ FİYATI -->
+                    <DataGridTextColumn Header="Satış Fiyatı"
+                                        Binding="{Binding SalePrice, StringFormat=₺ {0:N2}}"
+                                        Width="*"/>
+
+                    <!-- STOK DURUMU -->
+                    <DataGridTemplateColumn Header="Durum"
+                                            Width="*">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <TextBlock Text="{Binding StockStatus}"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center">
+
+                                    <TextBlock.Style>
+
+                                        <Style TargetType="TextBlock">
+
+                                            <!-- NORMAL -->
+                                            <Setter Property="Foreground"
+                                                    Value="#16A34A"/>
+
+                                            <Style.Triggers>
+
+                                                <!-- DÜŞÜK -->
+                                                <DataTrigger Binding="{Binding StockStatus}"
+                                                             Value="Düşük">
+
+                                                    <Setter Property="Foreground"
+                                                            Value="#D97706"/>
+
+                                                </DataTrigger>
+
+                                                <!-- KRİTİK -->
+                                                <DataTrigger Binding="{Binding StockStatus}"
+                                                             Value="Kritik">
+
+                                                    <Setter Property="Foreground"
+                                                            Value="#DC2626"/>
+
+                                                </DataTrigger>
+
+                                            </Style.Triggers>
+
+                                        </Style>
+
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <!-- STOK HAREKETİ -->
+                    <DataGridTemplateColumn Header="İşlem"
+                                            Width="100">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Button Content="Stok"
+                                        Padding="8,4"
+                                        Click="StockMovementButton_Click"/>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <!-- HAREKET GEÇMİŞİ -->
+                    <DataGridTemplateColumn Header="Geçmiş"
+                                            Width="100">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Button Content="Geçmiş"
+                                        Padding="8,4"
+                                        Click="StockHistoryButton_Click"/>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Düzenle"
+                        Width="100">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+
+                                <Button Content="Düzenle"
+                    Padding="8,4"
+                    Click="EditProductButton_Click"/>
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Pasifleştir"
+                        Width="110">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+
+                                <Button Content="Pasifleştir"
+                    Padding="8,4"
+                    Click="DeactivateProductButton_Click"/>
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
