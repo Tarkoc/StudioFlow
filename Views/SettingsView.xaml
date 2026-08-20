@@ -1,0 +1,164 @@
+﻿<UserControl x:Class="StudioFlow.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="Ayarlar"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#111827"/>
+
+            <TextBlock Text="Stüdyo bilgilerinizi ve işletme ayarlarınızı yönetin."
+                       FontSize="14"
+                       Foreground="#6B7280"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+
+        <!-- AYARLAR FORMU -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="12"
+                Padding="25"
+                Margin="0,25,0,0">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <StackPanel>
+
+                    <!-- STÜDYO BİLGİLERİ -->
+
+                    <TextBlock Text="Stüdyo Bilgileri"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#111827"/>
+
+
+                    <!-- STÜDYO ADI -->
+
+                    <TextBlock Text="Stüdyo Adı *"
+                               Margin="0,20,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="StudioNameTextBox"
+                             Height="40"
+                             Padding="10"
+                             VerticalContentAlignment="Center"/>
+
+
+                    <!-- TELEFON -->
+
+                    <TextBlock Text="Telefon"
+                               Margin="0,15,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="PhoneTextBox"
+                             Height="40"
+                             Padding="10"
+                             VerticalContentAlignment="Center"/>
+
+
+                    <!-- E-POSTA -->
+
+                    <TextBlock Text="E-posta"
+                               Margin="0,15,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="EmailTextBox"
+                             Height="40"
+                             Padding="10"
+                             VerticalContentAlignment="Center"/>
+
+
+                    <!-- ADRES -->
+
+                    <TextBlock Text="Adres"
+                               Margin="0,15,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="AddressTextBox"
+                             Height="80"
+                             Padding="10"
+                             VerticalContentAlignment="Top"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+
+
+                    <!-- İŞLETME AYARLARI -->
+
+                    <TextBlock Text="İşletme Ayarları"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#111827"
+                               Margin="0,30,0,0"/>
+
+
+                    <!-- PARA BİRİMİ -->
+
+                    <TextBlock Text="Para Birimi"
+                               Margin="0,20,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <ComboBox x:Name="CurrencyComboBox"
+                              Height="40">
+
+                        <ComboBoxItem Content="₺"
+                                      Tag="₺"/>
+
+                        <ComboBoxItem Content="€"
+                                      Tag="€"/>
+
+                        <ComboBoxItem Content="$"
+                                      Tag="$"/>
+
+                        <ComboBoxItem Content="£"
+                                      Tag="£"/>
+
+                    </ComboBox>
+
+
+                    <!-- KDV -->
+
+                    <TextBlock Text="KDV Oranı (%)"
+                               Margin="0,15,0,5"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="TaxRateTextBox"
+                             Height="40"
+                             Padding="10"
+                             VerticalContentAlignment="Center"/>
+
+
+                    <!-- KAYDET BUTONU -->
+
+                    <Button Content="Ayarları Kaydet"
+                            Width="160"
+                            Height="42"
+                            HorizontalAlignment="Right"
+                            Margin="0,30,0,0"
+                            Background="#1F2937"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontWeight="SemiBold"
+                            Click="SaveSettingsButton_Click"/>
+
+                </StackPanel>
+
+            </ScrollViewer>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

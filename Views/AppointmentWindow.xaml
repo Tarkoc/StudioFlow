@@ -1,0 +1,153 @@
+﻿<Window x:Class="StudioFlow.Views.AppointmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yeni Randevu"
+        Width="520"
+        Height="650"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+
+            <TextBlock x:Name="TitleTextBlock"
+                       Text="Yeni Randevu"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#111827"/>
+
+            <TextBlock Text="Randevu bilgilerini girin."
+                       FontSize="13"
+                       Foreground="#6B7280"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- FORM -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel>
+
+                <!-- MÜŞTERİ -->
+                <TextBlock Text="Müşteri Adı *"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="CustomerNameTextBox"
+                         Height="40"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,0,15"/>
+
+                <!-- TELEFON -->
+                <TextBlock Text="Telefon"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="PhoneTextBox"
+                         Height="40"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,0,15"/>
+
+                <!-- TARİH -->
+                <TextBlock Text="Tarih *"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <DatePicker x:Name="AppointmentDatePicker"
+                            Height="40"
+                            Margin="0,0,0,15"/>
+
+                <!-- SAAT -->
+                <TextBlock Text="Saat *"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="TimeTextBox"
+                         Height="40"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         Text="10:00"
+                         Margin="0,0,0,15"/>
+
+                <!-- HİZMET -->
+                <TextBlock Text="Hizmet *"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="ServiceTextBox"
+                         Height="40"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,0,15"/>
+
+                <!-- DURUM -->
+                <TextBlock Text="Durum"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <ComboBox x:Name="StatusComboBox"
+                          Height="40"
+                          SelectedIndex="0"
+                          Margin="0,0,0,15">
+
+                    <ComboBoxItem Content="Planlı"/>
+                    <ComboBoxItem Content="Tamamlandı"/>
+                    <ComboBoxItem Content="İptal"/>
+
+                </ComboBox>
+
+                <!-- AÇIKLAMA -->
+                <TextBlock Text="Açıklama"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="DescriptionTextBox"
+                         Height="80"
+                         Padding="10"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalContentAlignment="Top"/>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <!-- BUTONLAR -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+
+            <Button Content="İptal"
+                    Width="90"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Click="CancelButton_Click"/>
+
+            <Button Content="Kaydet"
+                    Width="100"
+                    Height="40"
+                    Background="#1F2937"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Click="SaveButton_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>

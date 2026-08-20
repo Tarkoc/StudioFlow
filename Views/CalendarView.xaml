@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="StudioFlow.Views.CalendarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <Grid Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="Takvim"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#111827"/>
+
+                <TextBlock Text="Randevularınızı takip edin ve yönetin."
+                           FontSize="14"
+                           Foreground="#6B7280"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="+ Randevu Ekle"
+                    Width="140"
+                    Height="42"
+                    Margin="20,0,0,0"
+                    Background="#1F2937"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Click="AddAppointmentButton_Click"/>
+
+        </Grid>
+
+        <!-- TARİH SEÇİMİ -->
+        <Grid Grid.Row="1"
+              Margin="0,25,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DatePicker x:Name="SelectedDatePicker"
+                        Height="40"
+                        SelectedDateChanged="SelectedDatePicker_SelectedDateChanged"/>
+
+        </Grid>
+
+        <!-- RANDEVULAR -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <DataGrid x:Name="AppointmentsDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      BorderThickness="0"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      SelectionMode="Single">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Saat"
+                                        Binding="{Binding AppointmentDate, StringFormat={}{0:HH:mm}}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Müşteri"
+                                        Binding="{Binding CustomerName}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Telefon"
+                                        Binding="{Binding Phone}"
+                                        Width="1.5*"/>
+
+                    <DataGridTextColumn Header="Hizmet"
+                                        Binding="{Binding Service}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Durum"
+                                        Binding="{Binding StatusDisplay}"
+                                        Width="*"/>
+
+                    <DataGridTemplateColumn Header="Düzenle"
+                                            Width="90">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Button Content="Düzenle"
+                                        Padding="8,4"
+                                        Click="EditAppointmentButton_Click"/>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

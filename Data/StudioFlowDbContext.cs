@@ -12,6 +12,10 @@ public class StudioFlowDbContext : DbContext
     public DbSet<CashTransaction> CashTransactions => Set<CashTransaction>();
     public DbSet<BankAccount> BankAccounts => Set<BankAccount>();
     public DbSet<BankMovement> BankMovements => Set<BankMovement>();
+    public DbSet<Appointment> Appointments => Set<Appointment>();
+    public DbSet<Employee> Employees => Set<Employee>();
+    public DbSet<Settings> Settings { get; set; }
+    public DbSet<Todo> Todos { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

@@ -31,56 +31,68 @@
                      Columns="3"
                      Margin="0,30,0,20">
 
+            <!-- KASA -->
             <Border Background="White"
                     CornerRadius="12"
                     Margin="5"
                     Padding="20">
 
                 <StackPanel>
+
                     <TextBlock Text="Kasa"
                                Foreground="#6B7280"
                                FontSize="14"/>
 
-                    <TextBlock Text="₺ 0,00"
+                    <TextBlock x:Name="CashBalanceTextBlock"
+                               Text="₺ 0,00"
                                FontSize="26"
                                FontWeight="Bold"
                                Margin="0,8,0,0"/>
+
                 </StackPanel>
 
             </Border>
 
+            <!-- BANKA -->
             <Border Background="White"
                     CornerRadius="12"
                     Margin="5"
                     Padding="20">
 
                 <StackPanel>
-                    <TextBlock Text="Banka Borcu"
+
+                    <TextBlock Text="Banka Bakiyesi"
                                Foreground="#6B7280"
                                FontSize="14"/>
 
-                    <TextBlock Text="₺ 0,00"
+                    <TextBlock x:Name="BankBalanceTextBlock"
+                               Text="₺ 0,00"
                                FontSize="26"
                                FontWeight="Bold"
                                Margin="0,8,0,0"/>
+
                 </StackPanel>
 
             </Border>
 
+            <!-- KRİTİK STOK -->
             <Border Background="White"
                     CornerRadius="12"
                     Margin="5"
                     Padding="20">
 
                 <StackPanel>
+
                     <TextBlock Text="Kritik Stok"
                                Foreground="#6B7280"
                                FontSize="14"/>
 
-                    <TextBlock Text="0 Ürün"
+                    <TextBlock x:Name="CriticalStockTextBlock"
+                               Text="0 Ürün"
                                FontSize="26"
                                FontWeight="Bold"
                                Margin="0,8,0,0"/>
+
                 </StackPanel>
 
             </Border>
@@ -95,43 +107,150 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- BUGÜNKÜ RANDEVULAR -->
             <Border Grid.Column="0"
                     Background="White"
                     CornerRadius="12"
                     Margin="5"
                     Padding="20">
 
-                <StackPanel>
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
                     <TextBlock Text="Bugünkü Randevular"
                                FontSize="18"
                                FontWeight="Bold"/>
 
-                    <TextBlock Text="Bugün için kayıtlı randevu bulunmuyor."
-                               Foreground="#6B7280"
-                               Margin="0,15,0,0"/>
+                    <ScrollViewer Grid.Row="1"
+                                  Margin="0,15,0,0"
+                                  VerticalScrollBarVisibility="Auto">
 
-                </StackPanel>
+                        <ItemsControl x:Name="TodayAppointmentsItemsControl">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <Border Background="#F5F6FA"
+                                            CornerRadius="8"
+                                            Padding="12"
+                                            Margin="0,0,0,8">
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="70"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="{Binding Time}"
+                                                       FontWeight="Bold"
+                                                       Foreground="#111827"
+                                                       VerticalAlignment="Center"/>
+
+                                            <StackPanel Grid.Column="1">
+
+                                                <TextBlock Text="{Binding CustomerName}"
+                                                           FontWeight="SemiBold"/>
+
+                                                <TextBlock Text="{Binding Service}"
+                                                           Foreground="#6B7280"
+                                                           FontSize="12"
+                                                           Margin="0,3,0,0"/>
+
+                                            </StackPanel>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </ScrollViewer>
+
+                </Grid>
 
             </Border>
 
+            <!-- YAPILACAKLAR -->
             <Border Grid.Column="1"
-                    Background="White"
-                    CornerRadius="12"
-                    Margin="5"
-                    Padding="20">
+        Background="White"
+        CornerRadius="12"
+        Margin="5"
+        Padding="20">
 
-                <StackPanel>
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
                     <TextBlock Text="Yapılacaklar"
-                               FontSize="18"
-                               FontWeight="Bold"/>
+                   FontSize="18"
+                   FontWeight="Bold"/>
 
-                    <TextBlock Text="Bekleyen görev bulunmuyor."
-                               Foreground="#6B7280"
-                               Margin="0,15,0,0"/>
+                    <ScrollViewer Grid.Row="1"
+                      Margin="0,15,0,0"
+                      VerticalScrollBarVisibility="Auto">
 
-                </StackPanel>
+                        <ItemsControl x:Name="DashboardTodosItemsControl">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <Border Background="#F5F6FA"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="0,0,0,8">
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel>
+
+                                                <TextBlock Text="{Binding Title}"
+                                               FontWeight="SemiBold"/>
+
+                                                <TextBlock Text="{Binding DueDate, StringFormat=Son tarih: {0:dd.MM.yyyy}}"
+                                               Foreground="#6B7280"
+                                               FontSize="12"
+                                               Margin="0,3,0,0"/>
+
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Column="1"
+                                           Text="Bekliyor"
+                                           Foreground="#D97706"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </ScrollViewer>
+
+                </Grid>
 
             </Border>
 

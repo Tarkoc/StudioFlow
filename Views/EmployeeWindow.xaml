@@ -1,0 +1,151 @@
+﻿<Window x:Class="StudioFlow.Views.EmployeeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Personel"
+        Width="550"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,25">
+
+            <TextBlock x:Name="TitleTextBlock"
+                       Text="Yeni Personel"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#111827"/>
+
+            <TextBlock Text="Personel bilgilerini girin."
+                       FontSize="14"
+                       Foreground="#6B7280"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- FORM -->
+        <Grid Grid.Row="1">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- AD SOYAD -->
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,15">
+
+                <TextBlock Text="Ad Soyad *"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="FullNameTextBox"
+                         Height="38"
+                         Padding="10"
+                         VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <!-- TELEFON -->
+            <StackPanel Grid.Row="1"
+                        Margin="0,0,0,15">
+
+                <TextBlock Text="Telefon"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="PhoneTextBox"
+                         Height="38"
+                         Padding="10"
+                         VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <!-- E-POSTA -->
+            <StackPanel Grid.Row="2"
+                        Margin="0,0,0,15">
+
+                <TextBlock Text="E-posta"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="EmailTextBox"
+                         Height="38"
+                         Padding="10"
+                         VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <!-- GÖREV -->
+            <StackPanel Grid.Row="3"
+                        Margin="0,0,0,15">
+
+                <TextBlock Text="Görev / Pozisyon"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="PositionTextBox"
+                         Height="38"
+                         Padding="10"
+                         VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <!-- AÇIKLAMA -->
+            <StackPanel Grid.Row="4">
+
+                <TextBlock Text="Açıklama"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="DescriptionTextBox"
+                         Height="70"
+                         Padding="10"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- BUTONLAR -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,25,0,0">
+
+            <Button Content="İptal"
+                    Width="90"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Click="CancelButton_Click"/>
+
+            <Button Content="Kaydet"
+                    Width="100"
+                    Height="40"
+                    Background="#1F2937"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Click="SaveButton_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>

@@ -69,15 +69,18 @@
 
                     <Button Content="♙   Personeller"
                             Height="45"
-                            Margin="0,3"/>
+                            Margin="0,3"
+                            Click="EmployeeButton_Click"/>
 
                     <Button Content="▣   Takvim"
                             Height="45"
-                            Margin="0,3"/>
+                            Margin="0,3"
+                            Click="CalendarButton_Click"/>
 
                     <Button Content="✓   Yapılacaklar"
                             Height="45"
-                            Margin="0,3"/>
+                            Margin="0,3"
+                            Click="TodoButton_Click"/>
 
                 </StackPanel>
 
@@ -85,8 +88,8 @@
                 <Button Grid.Row="2"
                         Content="⚙   Ayarlar"
                         Height="45"
-                        Margin="10,5"/>
-
+                        Margin="10,5"
+                        Click="SettingsButton_Click"/>
             </Grid>
 
         </Border>

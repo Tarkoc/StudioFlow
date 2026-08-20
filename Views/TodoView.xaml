@@ -1,0 +1,205 @@
+﻿<UserControl x:Class="StudioFlow.Views.TodoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BAŞLIK -->
+        <Grid Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="Yapılacaklar"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#111827"/>
+
+                <TextBlock Text="Görevlerinizi ve yapılacak işlerinizi takip edin."
+                           FontSize="14"
+                           Foreground="#6B7280"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="+ Görev Ekle"
+                    Width="130"
+                    Height="42"
+                    Margin="20,0,0,0"
+                    Background="#1F2937"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Click="AddTodoButton_Click"/>
+
+        </Grid>
+
+        <!-- FİLTRE -->
+        <Grid Grid.Row="1"
+              Margin="0,25,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="180"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchTextBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     Padding="12,0"
+                     TextChanged="SearchTextBox_TextChanged"/>
+
+            <ComboBox x:Name="StatusComboBox"
+                      Grid.Column="1"
+                      Height="40"
+                      Margin="10,0,0,0"
+                      SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+        </Grid>
+
+        <!-- GÖREVLER -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <DataGrid x:Name="TodosDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      BorderThickness="0"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      SelectionMode="Single">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Görev"
+                                        Binding="{Binding Title}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Açıklama"
+                                        Binding="{Binding Description}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Son Tarih"
+                                        Binding="{Binding DueDate, StringFormat=dd.MM.yyyy}"
+                                        Width="*"/>
+
+                    <DataGridTemplateColumn Header="Durum"
+                                            Width="110">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontWeight="SemiBold">
+
+                                    <TextBlock.Style>
+
+                                        <Style TargetType="TextBlock">
+
+                                            <Setter Property="Text"
+                                                    Value="Bekliyor"/>
+
+                                            <Setter Property="Foreground"
+                                                    Value="#D97706"/>
+
+                                            <Style.Triggers>
+
+                                                <DataTrigger Binding="{Binding IsCompleted}"
+                                                             Value="True">
+
+                                                    <Setter Property="Text"
+                                                            Value="Tamamlandı"/>
+
+                                                    <Setter Property="Foreground"
+                                                            Value="#16A34A"/>
+
+                                                </DataTrigger>
+
+                                            </Style.Triggers>
+
+                                        </Style>
+
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="İşlem"
+                                            Width="230">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Padding="8,4"
+        Click="CompleteTodoButton_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+
+                                                <Setter Property="Content"
+                    Value="Tamamla"/>
+
+                                                <Style.Triggers>
+
+                                                    <DataTrigger Binding="{Binding IsCompleted}"
+                             Value="True">
+
+                                                        <Setter Property="Content"
+                            Value="Geri Al"/>
+
+                                                    </DataTrigger>
+
+                                                </Style.Triggers>
+
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                    <Button Content="Düzenle"
+                                            Padding="8,4"
+                                            Margin="0,0,5,0"
+                                            Click="EditTodoButton_Click"/>
+
+                                    <Button Content="Sil"
+                                            Padding="8,4"
+                                            Click="DeleteTodoButton_Click"/>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
