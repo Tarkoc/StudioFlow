@@ -186,6 +186,23 @@
                         </DataGridTemplateColumn.CellTemplate>
 
                     </DataGridTemplateColumn>
+                    <!-- ÖDEMELER -->
+                    <DataGridTemplateColumn Header="Ödemeler"
+                        Width="90">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Button Content="Ödemeler"
+                    Padding="8,4"
+                    Click="EmployeePaymentsButton_Click"/>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
 
                 </DataGrid.Columns>
 

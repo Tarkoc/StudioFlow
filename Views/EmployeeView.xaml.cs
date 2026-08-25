@@ -174,4 +174,25 @@ public partial class EmployeeView : UserControl
 
         LoadEmployees();
     }
+    private void EmployeePaymentsButton_Click(
+    object sender,
+    RoutedEventArgs e)
+    {
+        if (sender is not Button button ||
+            button.DataContext == null)
+        {
+            return;
+        }
+
+        dynamic employee = button.DataContext;
+
+        int employeeId = (int)employee.Id;
+
+        var window = new EmployeePaymentsWindow(employeeId)
+        {
+            Owner = Window.GetWindow(this)
+        };
+
+        window.ShowDialog();
+    }
 }

@@ -16,6 +16,7 @@ public class StudioFlowDbContext : DbContext
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<Settings> Settings { get; set; }
     public DbSet<Todo> Todos { get; set; }
+    public DbSet<EmployeePayment> EmployeePayments => Set<EmployeePayment>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -75,6 +76,19 @@ public class StudioFlowDbContext : DbContext
 
             entity.HasIndex(c => c.Name)
                 .IsUnique();
+        });
+        modelBuilder.Entity<EmployeePayment>(entity =>
+        {
+            entity.Property(p => p.Amount)
+                .HasPrecision(18, 2);
+
+            entity.Property(p => p.Description)
+                .HasMaxLength(500);
+
+            entity.HasOne(p => p.Employee)
+                .WithMany()
+                .HasForeignKey(p => p.EmployeeId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
